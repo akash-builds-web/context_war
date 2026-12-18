@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PROOFIX AI API Reference</title><style>
+*{box-sizing:border-box}body{margin:0;background:#080d18;color:#eaf2ff;font:14px/1.6 system-ui, sans-serif}.wrap{max-width:980px;margin:0 auto;padding:38px 22px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid #293950;padding-bottom:20px}.brand{font-weight:800;letter-spacing:.12em}.tag{font:11px monospace;color:#7be5ed;border:1px solid #315468;padding:5px 8px;border-radius:6px}h1{font-size:34px;letter-spacing:-.04em;margin:32px 0 8px}p{color:#9aabc2}section{border:1px solid #2a3b53;background:#111c2d;border-radius:13px;padding:20px;margin:16px 0}h2{font-size:18px;margin:0 0 10px}.method{display:inline-block;background:#183b34;color:#8ee2b6;padding:4px 8px;border-radius:5px;font:11px monospace}code,pre{font-family:ui-monospace,monospace}pre{background:#080f1b;color:#c5d8ef;border:1px solid #293b55;padding:14px;border-radius:9px;overflow:auto;font-size:12px}.btn{display:inline-block;color:#09131e;background:linear-gradient(100deg,#78e3ed,#b29cff);border:0;border-radius:8px;padding:10px 14px;font-weight:700;text-decoration:none}.sub{font:11px monospace;color:#7be5ed;letter-spacing:.1em;text-transform:uppercase}
+</style></head><body><main class="wrap"><div class="top"><div class="brand">✳ PROOFIX AI <span style="color:#8b9ab0;font-weight:400">/ API REFERENCE</span></div><span class="tag">VERSION 1.0.0</span></div><h1>Context War API</h1><p>Evidence-first campus placement eligibility. Submit exactly 30 unique records and receive a decision supported by one to five document IDs.</p><a class="btn" href="/">← Back to dashboard</a>
+<section><span class="method">POST</span> <code>/api/context-war</code><h2 style="margin-top:12px">Evaluate eligibility</h2><p>Required JSON fields: <code>case_id</code>, <code>question</code>, <code>documents</code> (exactly 30 unique IDs).</p><pre>{
+  "case_id": "NEXA-DEMO-001",
+  "question": "Does Asha qualify for the Nexa placement drive?",
+  "documents": [
+    {
+      "id": "D1",
+      "type": "final_policy",
+      "authority": "official placement office",
+      "status": "final",
+      "facts": { "min_cgpa": 7.0, "max_active_backlogs": 0 },
+      "text": "Nexa final policy requires CGPA at least 7.0 and zero active backlogs."
+    }
+  ]
+}</pre><p>Success response:</p><pre>{ "decision": "eligible", "evidence": ["D1", "D3", "D5"] }</pre></section>
+<section><span class="method">POST</span> <code>/api/analyze-preview</code><h2 style="margin-top:12px">Inspect reasoning</h2><p>Same request body as the primary endpoint. Returns <code>decision</code>, <code>evidence</code>, and <code>meta.criteria</code> diagnostics for development.</p></section>
+<section><span class="method">GET</span> <code>/health</code> &nbsp; and &nbsp; <code>/api/health</code><h2 style="margin-top:12px">Health check</h2><p>Returns service status and version.</p><pre>{ "status": "ok", "service": "PROOFIX AI Context War API", "version": "1.0.0" }</pre></section>
+<section><div class="sub">Validation rules</div><ul><li>Exactly 30 records.</li><li>Every document ID must be non-empty and unique.</li><li>Decision must be <code>eligible</code>, <code>ineligible</code> or <code>insufficient_info</code>.</li><li>Evidence must contain one to five distinct IDs from the supplied packet.</li><li>Equal-authority conflicts or missing proof should not be guessed.</li></ul></section></main></body></html>
